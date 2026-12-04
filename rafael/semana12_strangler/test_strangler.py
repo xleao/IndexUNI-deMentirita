@@ -5,9 +5,9 @@ En las tres, el resultado visible tiene que ser idéntico.
 """
 import pytest
 
-from semana12_refactorizacion import fachada
-from semana12_refactorizacion.legacy import notas_legacy
-from semana12_refactorizacion.nuevo import notas_nuevo
+from rafael.semana12_strangler import fachada
+from codigo_base.semana12.legacy import notas_legacy
+from codigo_base.semana12.nuevo import notas_nuevo
 
 ENTRADA = ([10, 20, 14, 8], 10, 10, 90)
 

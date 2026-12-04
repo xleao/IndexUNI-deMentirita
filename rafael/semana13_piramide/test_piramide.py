@@ -14,9 +14,9 @@ from wsgiref.simple_server import WSGIRequestHandler, make_server
 
 import pytest
 
-from semana13_verificacion.src.api import crear_app
-from semana13_verificacion.src.repositorio import RepositorioNotas
-from semana13_verificacion.src.servicio import ServicioNotas
+from codigo_base.semana13.api import crear_app
+from codigo_base.semana13.repositorio import RepositorioNotas
+from codigo_base.semana13.servicio import ServicioNotas
 
 
 # ---------- NIVEL 2: INTEGRACIÓN (servicio + base de datos real en memoria) ----------

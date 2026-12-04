@@ -4,7 +4,7 @@
 Es la cima de la pirámide: se prueba de punta a punta (E2E)."""
 import json
 
-from semana13_verificacion.src.servicio import ServicioNotas
+from codigo_base.semana13.servicio import ServicioNotas
 
 
 def crear_app(servicio: ServicioNotas):

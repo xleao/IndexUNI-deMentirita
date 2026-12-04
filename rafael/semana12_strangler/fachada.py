@@ -8,8 +8,8 @@ Si algo sale mal, se quita de MIGRADAS y se vuelve al legacy al instante (rollba
    T2: MIGRADAS = {"calcular_nota_final"}     -> una parte ya es nueva
    T3: MIGRADAS = todas                       -> se borra legacy/ (la higuera ganó)
 """
-from semana12_refactorizacion.legacy import notas_legacy
-from semana12_refactorizacion.nuevo import notas_nuevo
+from codigo_base.semana12.legacy import notas_legacy
+from codigo_base.semana12.nuevo import notas_nuevo
 
 # Funciones ya "estranguladas" (migradas al código nuevo)
 MIGRADAS = {"calcular_nota_final"}   # texto_estado sigue en legacy por ahora

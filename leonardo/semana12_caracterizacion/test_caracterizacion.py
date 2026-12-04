@@ -9,8 +9,8 @@ Los mismos casos se le exigen después al código nuevo.
 """
 import pytest
 
-from semana12_refactorizacion.legacy import notas_legacy
-from semana12_refactorizacion.nuevo import notas_nuevo
+from codigo_base.semana12.legacy import notas_legacy
+from codigo_base.semana12.nuevo import notas_nuevo
 
 # (pc, ep, ef, asistencia) -> (nota, estado)   <- valores obtenidos al ejecutar el legacy
 CASOS_NOTA = [

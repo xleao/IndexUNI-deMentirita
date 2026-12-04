@@ -1,5 +1,5 @@
 """Capa de SERVICIO: une el dominio con el repositorio (se prueba en integración)."""
-from semana13_verificacion.src.dominio import promedio_ponderado
+from codigo_base.semana13.dominio import promedio_ponderado
 
 
 class ServicioNotas:

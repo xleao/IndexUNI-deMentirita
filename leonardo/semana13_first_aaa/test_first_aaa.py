@@ -11,7 +11,7 @@ AAA (cómo se escribe cada prueba): Arrange (preparar) -> Act (actuar) -> Assert
 """
 import pytest
 
-from semana13_verificacion.src.dominio import promedio_ponderado
+from codigo_base.semana13.dominio import promedio_ponderado
 
 pytestmark = pytest.mark.unit   # todos los tests de este archivo son unitarios
 
