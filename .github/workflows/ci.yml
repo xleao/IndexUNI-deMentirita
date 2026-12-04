@@ -1,0 +1,41 @@
+# INTEGRACIÓN CONTINUA (Semana 14, tema 2)
+# Se ejecuta solo, en una máquina limpia de GitHub, cada vez que alguien sube código.
+# Regla Fail-Fast: si un paso falla, los siguientes NO corren y el PR se marca en rojo.
+
+name: CI
+
+# EVENT TRIGGER: ¿cuándo arranca la "cinta transportadora"?
+on:
+  push:
+    branches: [main]        # Trunk-Based: la rama principal siempre se verifica
+  pull_request:             # y también cada PR, ANTES de entrar a main
+
+jobs:
+  build-and-test:
+    # RUNNER: máquina efímera (nace limpia, se destruye al terminar)
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Descargar el código del repositorio
+      - uses: actions/checkout@v4
+
+      # 2. Instalar Python (misma versión para todos: adiós "funciona en mi máquina")
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      # 3. BUILD: instalar dependencias
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      # 4. TEST por capas de la pirámide (rápidas primero => feedback veloz)
+      - name: Pruebas unitarias
+        run: pytest -m unit
+      - name: Pruebas de integración
+        run: pytest -m integration
+      - name: Pruebas E2E
+        run: pytest -m e2e
+
+      # 5. Todo lo demás (caracterización, strangler, feature flags)
+      - name: Resto de pruebas
+        run: pytest -m "not unit and not integration and not e2e"
