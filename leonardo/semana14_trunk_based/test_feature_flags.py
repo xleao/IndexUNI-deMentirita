@@ -1,5 +1,5 @@
 """Pruebas del flag: el código nuevo convive en main sin afectar a nadie."""
-from rafael.semana14_trunk_based.feature_flags import esta_activa, ranking
+from leonardo.semana14_trunk_based.feature_flags import esta_activa, ranking
 
 ALUMNOS = [
     {"nombre": "Ana", "promedio": 15, "faltas": 4},
